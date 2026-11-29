@@ -1,43 +1,82 @@
 # Rickiest Toys & Hobby Shop Website
+
 > **Interactive Experience Hub & Pop-Up Mall Exhibition Companion**  
-> *Case Project (CP) Multimedia — Sistem Informasi, Fakultas Ilmu Komputer*
+> *Case Project Multimedia — Program Studi Sistem Informasi, Fakultas Ilmu Komputer, Universitas Sriwijaya (2026)*
+
+🌐 **Live Demo:** https://rickiest-toys-palembang.netlify.app/
 
 ---
 
-## 📌 Project Overview
-Website aplikasi multimedia interaktif ini dikembangkan untuk mitra UMKM **Rickiest Toys and Hobby Shop** (Palembang). Aplikasi ini menjembatani kehadiran toko fisik di Jl. AKBP H.M. Amin No. 423/29 (18 Ilir, Palembang) dengan pameran *pop-up* temporer di pusat perbelanjaan (seperti Palembang Icon dan Palembang Indah Mall).
+## Ringkasan Proyek
 
-Aplikasi dirancang menggunakan metodologi **Luther-Sutopo (1994, 2003)** sebagai kerangka utama, mengintegrasikan seluruh elemen multimedia:
-* **Teks & Grafis**: Desain restrained dark UI profesional mengikuti panduan `docs/DESIGN_SYSTEM.md`.
-* **Audio**: Efek suara antarmuka dan *chime fanfare* kemenangan saat unboxing (*SFX*) dengan kendali sakelar On/Off pengguna.
-* **Video**: Cuplikan video *teaser showcase* 45 detik kegiatan toko dan pameran mall.
-* **Animasi**: Animasi getar kotak misteri, kilatan cahaya, dan *card reveal* pada simulasi *Blind Box Gacha*.
-* **Interaktivitas**: Peta denah stan pameran interaktif (*Interactive 2D Floor Plan*), gacha simulator, dan integrasi pemesanan langsung (*Direct CTA*) ke WhatsApp Toko & Tokopedia resmi.
+Aplikasi web multimedia interaktif ini dikembangkan untuk mitra UMKM **Rickiest Toys and Hobby Shop** (Jl. AKBP H.M. Amin No. 423/29, 18 Ilir, Palembang). Website ini menjembatani toko fisik dengan pameran *pop-up* di pusat perbelanjaan Palembang (Palembang Icon Mall) dengan menggabungkan teks, grafis produk HD, audio (efek suara programatik), video dokumentasi MP4, dan animasi interaktif mengikuti metodologi **Luther-Sutopo (1994, 2003)**.
 
----
-
-## 📚 Complete Project Documentation (`docs/`)
-
-Sesuai dengan aturan inisiasi proyek terarah (*Specification-First Inception*), seluruh dokumen fondasi proyek telah disusun rapi:
-
-1. **[docs/PRD_SRS.md](docs/PRD_SRS.md)**: Product Requirements Document & Software Requirements Specification (latar belakang bisnis mitra, user personas, batasan scope MVP, kebutuhan fungsional FR-01 s.d. FR-06).
-2. **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)**: Standar visual dan aturan desain antarmuka (aturan 60-30-10, Anti-Slop Blacklist, tokens warna Amber & Slate, tipografi tabular, responsive 375px–1440px+).
-3. **[docs/ERD_SCHEMA.md](docs/ERD_SCHEMA.md)**: Entity-Relationship Diagram (ERD) dan skema data model (Category, Product, Mystery Pool, Exhibition Event, Booth Zone, dan instrumen kuesioner SUS).
-4. **[docs/API_CONTRACT.md](docs/API_CONTRACT.md)**: Kontrak REST endpoint JSON untuk feed data pameran mall, simulasi gacha pull, katalog produk, dan submit evaluasi SUS.
-5. **[docs/PROPOSAL_BAB1_CONCEPT.md](docs/PROPOSAL_BAB1_CONCEPT.md)**: Naskah resmi Proposal Bab I Pendahuluan dan Tahap 1 Concept (format APA edisi ke-7) untuk evaluasi dosen pengampu.
+### Fitur Utama
+- **Beranda (`F-01`)**: Hero showcase produk HD dengan efek *3D parallax* dan 3 mode fokus, 3 kartu *Koleksi Unggulan* interaktif, serta pemutar video dokumentasi toko & komunitas (`MP4` native).
+- **Virtual Blind Box Gacha (`F-02`)**: Simulasi *unboxing* 2 kolom dengan *tray* 6-slot, 3 seri koleksi (*Blokees Ultraman Vol. 12*, *Blokees Minions Jelly Factory*, *Yu-Gi-Oh! OCG SUDA*), animasi pembukaan 4 tahap, serta **Album Koleksi** yang tersimpan di `localStorage`.
+- **Event Radar Mall Palembang (`F-03`)**: Peta denah SVG interaktif Palembang Icon Mall dengan 3 pilihan rute akses beranimasi (*Akses Timur*, *Parkiran Bawah*, *Pintu Utama*), panduan langkah demi langkah, dan daftar jadwal event pameran.
+- **Katalog & Kontak Toko (`F-04`)**: Katalog 12 produk dengan filter kategori, pencarian *real-time*, modal inspeksi detail produk, serta tombol *Direct CTA* ke Tokopedia resmi dan WhatsApp toko.
+- **Audio & Backdrop Global**: Efek suara interaktif (Web Audio API) pada setiap interaksi dan latar belakang kanvas (*Canvas 2D API*) dengan 30 motif bertema hobi yang responsif terhadap kursor.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
-* **Frontend Core**: HTML5, Tailwind CSS (Design Tokens & Utility), Vanilla JavaScript / React.
-* **Audio Engine**: Web Audio API Synthesizer (menghasilkan efek suara interaktif tanpa ketergantungan file eksternal besar).
-* **Documentation & Planning**: Luther-Sutopo 6-Stage Framework, Vaughan Methodology comparison.
-* **Live Google Docs**: [Proposal CP Multimedia di Google Docs](https://docs.google.com/document/d/1JPpChM_m7fSVr1qHORW8Vz-3iIkZ8zHrNTWfduYuQVg/edit)
+## Tech Stack
+
+- **Frontend**: React 19, Vite 6, Tailwind CSS v4, Lucide React
+- **Audio & Grafis**: Web Audio API (`src/utils/sfx.js`), Canvas 2D API (`AmbientHobbyBackdrop.jsx`), Inline SVG
+- **Tipografi**: Plus Jakarta Sans & JetBrains Mono
+- **Deployment**: GitHub & Netlify (`rickiest-toys-palembang.netlify.app`)
 
 ---
 
-## 👥 Tim Pengembang
-* **Mata Kuliah**: Multimedia (Case Project UAS)
-* **Jurusan**: Sistem Informasi, Fakultas Ilmu Komputer
-* **Dosen Pengampu**: Mukhlis Febriady, S.Si., M.Kom.
-* **Mitra Usaha**: Rickiest Toys and Hobby Shop (Palembang)
+## Struktur Folder
+
+```text
+├── public/
+│   ├── images/
+│   │   ├── fb/          # Foto dokumentasi komunitas & event
+│   │   ├── gacha/       # Foto varian figur & kartu blind box
+│   │   ├── hero/        # Aset produk HD untuk hero showcase
+│   │   └── tokped/      # Foto 12 produk katalog
+│   └── videos/          # Video dokumentasi toko (MP4)
+├── src/
+│   ├── components/      # Komponen UI tiap bagian (F-01 s.d. F-04)
+│   ├── data/            # Data terpusat toko, produk, gacha, dan event (mockData.js)
+│   ├── utils/           # Generator efek suara Web Audio API (sfx.js)
+│   ├── App.jsx          # Root aplikasi dan navigasi utama
+│   ├── index.css        # Design tokens Tailwind CSS v4 dan animasi
+│   └── main.jsx         # Entry point React
+├── docs/                # Dokumen perancangan (PRD/SRS, Design System, ERD, API Contract)
+├── index.html
+├── netlify.toml
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Cara Menjalankan Secara Lokal
+
+Pastikan **Node.js** (v18+) dan **npm** sudah terpasang:
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Jalankan development server
+npm run dev
+
+# 3. Build untuk produksi
+npm run build
+```
+
+Buka `http://localhost:5173` di browser setelah menjalankan `npm run dev`.
+
+---
+
+## Informasi Akademik
+
+- **Mata Kuliah**: Multimedia (Case Project)
+- **Program Studi**: Sistem Informasi, Fakultas Ilmu Komputer, Universitas Sriwijaya
+- **Dosen Pengampu**: Mukhlis Febriady, S.Si., M.Kom.
+- **Mitra Usaha**: Rickiest Toys and Hobby Shop (Palembang)
