@@ -1,6 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Calendar, Clock, ExternalLink, Footprints, Images, MapPin, Navigation, X } from 'lucide-react';
+import {
+  Calendar,
+  Check,
+  Clock,
+  Copy,
+  ExternalLink,
+  Footprints,
+  Images,
+  MapPin,
+  Navigation,
+  Ticket,
+  X,
+} from 'lucide-react';
 import { ACTIVE_EVENT, EXHIBITION_EVENTS, STORE_INFO, WEEKLY_TOURNAMENTS } from '../data/mockData';
+import { sfx } from '../utils/sfx';
+import { ParticleBurstCanvas } from './ParticleBurstCanvas';
 
 const EVENT_FILTERS = [
   { id: 'all', label: 'Semua Jadwal' },
@@ -11,11 +25,14 @@ const EVENT_FILTERS = [
 
 export function EventRadarSection() {
   const [selectedRouteId, setSelectedRouteId] = useState('entrance');
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [eventFilter, setEventFilter] = useState('all');
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [voucherCopied, setVoucherCopied] = useState(false);
+  const [voucherBurstKey, setVoucherBurstKey] = useState(0);
 
   useEffect(() => {
-    if (!lightboxImage) return;
+    if (!lightboxImage) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setLightboxImage(null);
     };
@@ -31,23 +48,72 @@ export function EventRadarSection() {
       ? EXHIBITION_EVENTS
       : EXHIBITION_EVENTS.filter((evt) => evt.status === eventFilter);
 
+  const handleSelectRoute = (routeId) => {
+    sfx.playTabSwitch();
+    setSelectedRouteId(routeId);
+    setActiveStepIdx(0);
+  };
+
+  const handleCopyVoucher = async () => {
+    try {
+      await navigator.clipboard?.writeText(STORE_INFO.voucherCode);
+    } catch {
+      // Clipboard fallback ignored cleanly
+    }
+    sfx.playSuccessPop();
+    setVoucherCopied(true);
+    setVoucherBurstKey((k) => k + 1);
+    setTimeout(() => {
+      setVoucherCopied(false);
+    }, 2600);
+  };
+
   return (
     <div className="space-y-10 sm:space-y-12">
-      {/* Live Event Banner */}
-      <section className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6">
+      {/* Live Event Banner with Interactive Voucher Copy Celebration */}
+      <section className="relative overflow-hidden rounded-xl border border-zinc-200 bg-white p-4 sm:p-6">
+        <ParticleBurstCanvas burstKey={voucherBurstKey} variant="standard" count={26} />
+
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="min-w-0 space-y-2">
+          <div className="min-w-0 space-y-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
               {ACTIVE_EVENT.status} · {ACTIVE_EVENT.boothCode}
             </span>
             <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
               Denah Pameran @ {ACTIVE_EVENT.mallName}
             </h1>
             <p className="max-w-prose text-sm text-zinc-600">
-              Pilih titik masuk Anda pada denah interaktif di bawah untuk melihat simulasi rute
-              berjalan langsung menuju <strong>Booth Rickiest Toys ({ACTIVE_EVENT.boothCode})</strong> di Main Atrium.
+              Pilih titik masuk Anda pada denah interaktif di bawah untuk menyimulasikan rute
+              pejalan kaki ke <strong>Booth Rickiest Toys ({ACTIVE_EVENT.boothCode})</strong>.
             </p>
+
+            {/* Interactive Voucher Ticket Strip (Checkmark Success Motion Pattern) */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={handleCopyVoucher}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                  voucherCopied
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                    : 'border-dashed border-red-300 bg-red-50/70 text-red-700 hover:border-red-400 hover:bg-red-50'
+                }`}
+              >
+                <Ticket className="h-4 w-4 shrink-0" />
+                <span className="font-mono font-bold tracking-wider">
+                  {STORE_INFO.voucherCode}
+                </span>
+                <span className="text-zinc-600">· Diskon Booth 10%</span>
+                {voucherCopied ? (
+                  <span className="animate-badge-pop inline-flex items-center gap-1 rounded bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                    <Check className="h-3 w-3" />
+                    Tersalin
+                  </span>
+                ) : (
+                  <Copy className="h-3.5 w-3.5 shrink-0 opacity-75" />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="grid shrink-0 grid-cols-1 gap-2 text-xs text-zinc-700 sm:grid-cols-3 md:grid-cols-1">
@@ -76,7 +142,7 @@ export function EventRadarSection() {
                 Peta Interaktif Lantai Ground (GF) — Palembang Icon
               </h2>
               <p className="text-xs text-zinc-500">
-                Klik titik pintu masuk atau eskalator untuk menyimulasikan jalur pejalan kaki ke Booth B-04
+                Klik pintu masuk atau langkah rute untuk memfokuskan navigasi menuju Booth B-04
               </p>
             </div>
 
@@ -87,8 +153,8 @@ export function EventRadarSection() {
                   <button
                     key={route.id}
                     type="button"
-                    onClick={() => setSelectedRouteId(route.id)}
-                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                    onClick={() => handleSelectRoute(route.id)}
+                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
                       isSelected
                         ? 'border-red-400 bg-red-50 text-red-700'
                         : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:text-zinc-900'
@@ -192,13 +258,14 @@ export function EventRadarSection() {
                 B-06
               </text>
 
+              {/* Booth Destination with Interactive Step Focus Pulse */}
               <g>
                 <circle
                   cx="395"
                   cy="178"
-                  r="18"
+                  r={activeStepIdx === 1 ? '24' : '18'}
                   fill="#DC2626"
-                  opacity="0.22"
+                  opacity="0.24"
                   className="animate-beacon-ring"
                 />
                 <rect
@@ -219,6 +286,18 @@ export function EventRadarSection() {
                 </text>
               </g>
 
+              {/* Active Start Point Beacon */}
+              <circle
+                key={`origin-${activeRoute.id}`}
+                cx={activeRoute.startPoint.x}
+                cy={activeRoute.startPoint.y}
+                r="12"
+                fill="#09090B"
+                opacity="0.18"
+                className="animate-beacon-ring"
+              />
+
+              {/* Animated Dashed Route Path */}
               <path
                 key={activeRoute.id}
                 d={activeRoute.svgPath}
@@ -230,15 +309,22 @@ export function EventRadarSection() {
                 className="animate-route-flow"
               />
 
-              <circle key={`dot-${activeRoute.id}`} r="5.5" fill="#09090B" stroke="#FFFFFF" strokeWidth="2">
-                <animateMotion dur="2.6s" repeatCount="indefinite" path={activeRoute.svgPath} />
+              <circle
+                key={`dot-${activeRoute.id}`}
+                r="5.5"
+                fill="#09090B"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+              >
+                <animateMotion dur="2.4s" repeatCount="indefinite" path={activeRoute.svgPath} />
               </circle>
 
+              {/* Clickable Gate 1: Escalator */}
               <g
-                onClick={() => setSelectedRouteId('escalator')}
+                onClick={() => handleSelectRoute('escalator')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setSelectedRouteId('escalator')}
+                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('escalator')}
                 className="cursor-pointer"
               >
                 <rect
@@ -259,11 +345,12 @@ export function EventRadarSection() {
                 </text>
               </g>
 
+              {/* Clickable Gate 2: East Parking */}
               <g
-                onClick={() => setSelectedRouteId('east-parking')}
+                onClick={() => handleSelectRoute('east-parking')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setSelectedRouteId('east-parking')}
+                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('east-parking')}
                 className="cursor-pointer"
               >
                 <rect
@@ -284,11 +371,12 @@ export function EventRadarSection() {
                 </text>
               </g>
 
+              {/* Clickable Gate 3: Main South Lobby */}
               <g
-                onClick={() => setSelectedRouteId('entrance')}
+                onClick={() => handleSelectRoute('entrance')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setSelectedRouteId('entrance')}
+                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('entrance')}
                 className="cursor-pointer"
               >
                 <rect
@@ -309,8 +397,11 @@ export function EventRadarSection() {
           </div>
         </div>
 
-        {/* Route Details & Directions Card */}
-        <div className="flex min-w-0 flex-col justify-between gap-6 rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-4">
+        {/* Route Details & Interactive Step Highlight Card */}
+        <div
+          key={activeRoute.id}
+          className="animate-view-enter flex min-w-0 flex-col justify-between gap-6 rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 lg:col-span-4"
+        >
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold text-red-600">{activeRoute.code}</span>
@@ -325,26 +416,49 @@ export function EventRadarSection() {
               <p className="text-sm leading-relaxed text-zinc-600">{activeRoute.description}</p>
             </div>
 
-            <div className="space-y-2.5 border-t border-zinc-200 pt-4">
-              <p className="text-xs font-semibold text-zinc-500">Langkah Menuju Booth B-04:</p>
-              <ol className="space-y-2.5 text-sm text-zinc-700">
-                {activeRoute.directions.map((step, idx) => (
-                  <li key={step} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-50 font-mono text-[11px] font-bold text-red-700">
-                      {idx + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
+            <div className="space-y-2 border-t border-zinc-200 pt-4">
+              <p className="text-xs font-semibold text-zinc-500">
+                Langkah Menuju Booth B-04 (klik tahap):
+              </p>
+              <ol className="space-y-2 text-sm text-zinc-700">
+                {activeRoute.directions.map((step, idx) => {
+                  const isStepActive = activeStepIdx === idx;
+                  return (
+                    <li key={step}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.playTabSwitch();
+                          setActiveStepIdx(idx);
+                        }}
+                        className={`flex w-full items-start gap-2.5 rounded-lg border p-2.5 text-left transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                          isStepActive
+                            ? 'border-red-200 bg-red-50/60 text-zinc-950'
+                            : 'border-transparent hover:bg-zinc-50'
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold transition-colors ${
+                            isStepActive ? 'bg-red-600 text-white' : 'bg-zinc-200 text-zinc-700'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="text-xs leading-relaxed sm:text-sm">{step}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           </div>
 
+          {/* Single Primary CTA on Radar View */}
           <a
             href={STORE_INFO.mallMapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-red-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-red-700 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
           >
             <Navigation className="h-4 w-4" />
             <span>Buka Rute Palembang Icon</span>
@@ -353,13 +467,13 @@ export function EventRadarSection() {
         </div>
       </section>
 
-      {/* Ongoing, Upcoming & Past Events Section with Past-Event Photo Galleries */}
+      {/* Ongoing, Upcoming & Past Events Section with 1/3 Stagger Budget */}
       <section className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-bold text-zinc-950">Jadwal &amp; Arsip Pameran</h2>
             <p className="text-sm text-zinc-600">
-              Pantau pameran yang sedang berjalan, agenda mendatang, dan dokumentasi foto keseruan event sebelumnya.
+              Pantau pameran yang sedang berjalan, agenda mendatang, dan dokumentasi foto event.
             </p>
           </div>
 
@@ -370,8 +484,11 @@ export function EventRadarSection() {
                 <button
                   key={filter.id}
                   type="button"
-                  onClick={() => setEventFilter(filter.id)}
-                  className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                  onClick={() => {
+                    sfx.playTabSwitch();
+                    setEventFilter(filter.id);
+                  }}
+                  className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
                     isActive
                       ? 'border-red-300 bg-red-50 text-red-700'
                       : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950'
@@ -384,8 +501,11 @@ export function EventRadarSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredEvents.map((evt) => {
+        <div
+          key={eventFilter}
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredEvents.map((evt, idx) => {
             const badgeStyle =
               evt.status === 'ongoing'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
@@ -396,10 +516,15 @@ export function EventRadarSection() {
             return (
               <article
                 key={evt.id}
-                className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white"
+                style={{ '--stagger-delay': `${Math.min(idx * 55, 240)}ms` }}
+                className="animate-cascade-in flex min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300"
               >
                 <div className="aspect-[16/9] w-full overflow-hidden border-b border-zinc-200 bg-zinc-100">
-                  <img src={evt.image} alt={evt.title} className="h-full w-full object-cover" />
+                  <img
+                    src={evt.image}
+                    alt={evt.title}
+                    className="h-full w-full object-cover transition-transform duration-200 hover:scale-[1.03]"
+                  />
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between gap-4 p-5">
@@ -410,7 +535,9 @@ export function EventRadarSection() {
                       >
                         {evt.statusLabel}
                       </span>
-                      <span className="font-mono text-xs tabular-nums text-zinc-500">{evt.date}</span>
+                      <span className="font-mono text-xs tabular-nums text-zinc-500">
+                        {evt.date}
+                      </span>
                     </div>
 
                     <h3 className="text-base font-bold text-zinc-950">{evt.title}</h3>
@@ -420,7 +547,6 @@ export function EventRadarSection() {
                     <p className="text-xs leading-relaxed text-zinc-500">{evt.highlight}</p>
                   </div>
 
-                  {/* Past Event Excitement Photo Strip */}
                   {evt.gallery && evt.gallery.length > 0 && (
                     <div className="space-y-2 border-t border-zinc-100 pt-3">
                       <p className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
@@ -432,8 +558,11 @@ export function EventRadarSection() {
                           <button
                             key={photo.src}
                             type="button"
-                            onClick={() => setLightboxImage(photo)}
-                            className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                            onClick={() => {
+                              sfx.playClick();
+                              setLightboxImage(photo);
+                            }}
+                            className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                           >
                             <img
                               src={photo.src}
@@ -456,13 +585,18 @@ export function EventRadarSection() {
         </div>
       </section>
 
-      {/* Weekly In-Store Tournament Schedule (Real from Facebook) */}
+      {/* Weekly In-Store Tournament Schedule */}
       <section className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-bold text-zinc-950">Jadwal Turnamen Mingguan di Toko (18 Ilir)</h2>
+            <h2 className="text-base font-bold text-zinc-950">
+              Jadwal Turnamen Mingguan di Toko (18 Ilir)
+            </h2>
             <p className="text-xs text-zinc-500">
-              CP Pendaftaran Turnamen: <span className="font-mono font-semibold text-zinc-800">{STORE_INFO.eventCpDisplay}</span>
+              CP Pendaftaran Turnamen:{' '}
+              <span className="font-mono font-semibold text-zinc-800">
+                {STORE_INFO.eventCpDisplay}
+              </span>
             </p>
           </div>
           <a
@@ -471,7 +605,7 @@ export function EventRadarSection() {
             )}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 text-xs font-semibold text-zinc-800 transition-colors duration-150 hover:border-red-400 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 text-xs font-semibold text-zinc-800 transition-all duration-150 hover:border-red-400 hover:text-red-700 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
           >
             Daftar via WhatsApp CP
           </a>
@@ -479,7 +613,10 @@ export function EventRadarSection() {
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {WEEKLY_TOURNAMENTS.map((item) => (
-            <div key={item.game} className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5">
+            <div
+              key={item.game}
+              className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 transition-colors duration-150 hover:border-red-200 hover:bg-red-50/30"
+            >
               <div className="flex items-center justify-between font-mono text-xs font-semibold text-red-600">
                 <span>{item.day}</span>
                 <span className="tabular-nums">{item.time}</span>
@@ -496,11 +633,11 @@ export function EventRadarSection() {
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-zinc-950/80 p-3 backdrop-blur-sm sm:items-center sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-700 bg-white"
+            className="animate-reveal-enter relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-xl border border-zinc-700 bg-white"
           >
             <button
               type="button"

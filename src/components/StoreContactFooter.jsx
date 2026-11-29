@@ -108,10 +108,10 @@ export function StoreContactFooter() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className={`flex min-h-[48px] min-w-0 items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${hoverClass}`}
+                  className={`group flex min-h-[48px] min-w-0 items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${hoverClass}`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Icon className="h-7 w-7 shrink-0" />
+                    <Icon className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105" />
                     <div className="min-w-0 leading-tight">
                       <p className="truncate text-xs font-bold text-zinc-950 sm:text-sm">
                         {name}

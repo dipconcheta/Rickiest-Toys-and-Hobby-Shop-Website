@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "name": "Rickiest Toys & Hobby Shop — Interactive Design DNA",
+    "description": "3-dimensional Design DNA profile combining clean Linear/Apple-HIG light retail architecture with tactile Blokees/TCG collectible motion choreography.",
+    "source_references": [
+      "public/images/rickiest-logo.jpg",
+      "public/images/tokped/blokees-ultraman-v12.jpg",
+      "docs/DESIGN_SYSTEM.md"
+    ],
+    "created_at": "2026-11-29"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "60-30-10 high-contrast light retail neutral with single crimson brand accent",
+      "primary": { "hex": "#09090B", "role": "Primary typography and high-contrast structural ink" },
+      "secondary": { "hex": "#52525B", "role": "Supporting body copy and secondary labels" },
+      "accent": { "hex": "#DC2626", "role": "Single primary CTA, active indicators, and interactive seal strip" },
+      "neutral": {
+        "scale": ["#FFFFFF", "#FAFAFA", "#F4F4F5", "#E4E4E7", "#D4D4D8", "#71717A", "#52525B", "#09090B"],
+        "usage": "Lightest tones (#FFFFFF, #FAFAFA) form 90% of surfaces; #E4E4E7 provides crisp 1px hairline borders; #09090B anchors WCAG AAA foreground text."
+      },
+      "semantic": {
+        "success": "#059669",
+        "warning": "#D97706",
+        "error": "#DC2626",
+        "info": "#2563EB"
+      },
+      "surface": {
+        "background": "#FAFAFA",
+        "card": "#FFFFFF",
+        "elevated": "#F4F4F5"
+      },
+      "contrast_strategy": "WCAG AA+ minimum 4.5:1 text contrast on light neutral surfaces",
+      "measurement": {
+        "k": 8,
+        "sampling": {
+          "method": "deterministic_stratified",
+          "max_pixels": 160000,
+          "sampled_pixels": 160000
+        }
+      },
+      "measured_palette": [
+        { "hex": "#fdfef5", "coverage": 0.611, "role": "background" },
+        { "hex": "#9d1f1e", "coverage": 0.2431, "role": "accent" },
+        { "hex": "#b85028", "coverage": 0.1902, "role": "collectible_spark_warm" },
+        { "hex": "#ce9543", "coverage": 0.1101, "role": "collectible_spark_gold" },
+        { "hex": "#4f9db1", "coverage": 0.0259, "role": "collectible_spark_cyan" }
+      ]
+    },
+    "typography": {
+      "font_families": {
+        "heading": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+        "body": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+        "mono": "'JetBrains Mono', ui-monospace, monospace"
+      },
+      "font_style_notes": "Tight tracking (-0.02em) on extrabold headings; tabular-nums strictly enforced on prices, odds, distances, and stat counters."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": [4, 8, 12, 16, 20, 24, 32, 48, 64],
+      "content_density": "balanced-airy",
+      "section_rhythm": "32px mobile, 48px desktop"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "8px",
+        "large": "12px",
+        "pill": "9999px"
+      },
+      "border_usage": "Crisp 1px solid #E4E4E7 hairline borders instead of heavy drop shadows",
+      "divider_style": "1px solid #E4E4E7"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "playful_easing": "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+      "entrance_easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "exit_easing": "cubic-bezier(0.3, 0, 1, 1)",
+      "duration_scale": {
+        "micro": "140ms",
+        "normal": "260ms",
+        "macro": "480ms"
+      },
+      "entrance_pattern": "12px upward deceleration with subtle scale settle and <=350ms stagger budget",
+      "exit_pattern": "Fast 160ms accelerate out",
+      "philosophy": "Tactile collectible physics (Anticipation, Squash & Stretch, Follow-Through) inside a calm, restrained UI frame"
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": "Crisp, energetic, trustworthy modern hobby flagship",
+      "visual_metaphor": "Curated collector display case & tactile blind-box unsealing table",
+      "personality_traits": ["tactile", "playful-on-interaction", "clean-at-rest", "community-driven"]
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "medium-targeted",
+      "performance_tier": "medium",
+      "fallback_strategy": "Disable spatial transforms, 3D tilt, and Canvas confetti when prefers-reduced-motion: reduce is active"
+    },
+    "particle_systems": {
+      "enabled": true,
+      "count": 42,
+      "description": "Event-triggered Canvas 2D geometric confetti & starlight sparks on blind-box reveal and voucher copy"
+    },
+    "3d_elements": {
+      "enabled": true,
+      "description": "Interactive CSS 3D perspective packaging inspection with dynamic light sheen and floor shadow"
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "description": "Subtle magnetic proximity pull on primary hero CTA and collector card tilt"
+    },
+    "svg_animations": {
+      "enabled": true,
+      "description": "Animated mall floorplan path-draw, walker dot, and interactive step radar pulses"
+    }
+  }
+}
