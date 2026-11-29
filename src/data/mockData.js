@@ -48,42 +48,16 @@ export const HOBBY_PILLARS = [
   },
 ];
 
-export const FACEBOOK_VIDEOS = [
-  {
-    id: 'vid-blokees',
-    title: 'Keseruan Lomba Rakit Blokees Palembang',
-    duration: 'Lomba · 01:15',
-    caption:
-      'Keseruan lomba rakit Blokees bersama komunitas Palembang. Terima kasih buat yang sudah berpartisipasi dan selamat kepada para pemenang!',
-    thumbnail: '/images/fb/fb-blokees-lomba.jpg',
-    facebookUrl: 'https://web.facebook.com/reel/1511836023536248/',
-    embedUrl:
-      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1511836023536248%2F&show_text=false',
-  },
-  {
-    id: 'vid-blindbox',
-    title: 'Live Unboxing Blind Box & Secret Pull',
-    duration: 'Unboxing · Live',
-    caption:
-      'Sesi live unboxing langsung di Rickiest Toys Palembang—intip reaksi seru saat membuka kotak misteri dan menemukan varian Secret!',
-    thumbnail: '/images/fb/fb-blindbox-live.jpg',
-    facebookUrl: 'https://web.facebook.com/reel/1468096562203787/',
-    embedUrl:
-      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1468096562203787%2F&show_text=false',
-  },
-  {
-    id: 'vid-giveaway',
-    title: 'Pengumuman Pemenang Giveaway Gunpla HG Origin',
-    duration: 'Giveaway · Highlight',
-    caption:
-      'Pengumuman pemenang giveaway Gunpla HG Origin Waff langsung dari tim Rickiest Toys & Hobby Shop Palembang.',
-    thumbnail: '/images/fb/fb-gunpla-wingzero.jpg',
-    facebookUrl:
-      'https://web.facebook.com/TheRickiest/videos/hai-inilah-pemenang-dari-giveaway-kali-inipemenang-hadiah-pertamahg-origin-waffa/2199278803636107/',
-    embedUrl:
-      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTheRickiest%2Fvideos%2F2199278803636107%2F&show_text=false',
-  },
-];
+export const COMMUNITY_VIDEO = {
+  id: 'ig-reel-rickiest',
+  title: 'Dokumentasi Toko & Komunitas Rickiest Toys',
+  duration: 'Reels · Instagram',
+  caption:
+    'Intip suasana toko, keseruan komunitas hobi, serta koleksi blind box, model kit, dan kartu TCG resmi di Rickiest Toys & Hobby Shop Palembang.',
+  thumbnail: '/images/hero-showcase.jpg',
+  instagramUrl: 'https://www.instagram.com/reel/DMHZ-vEy1FE/?cnvx=MWJ6MGRpMmxydnFzMA==',
+  embedUrl: 'https://www.instagram.com/reel/DMHZ-vEy1FE/embed/',
+};
 
 export const GACHA_BOX_SERIES = [
   {

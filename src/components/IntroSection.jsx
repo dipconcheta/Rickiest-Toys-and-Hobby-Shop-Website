@@ -1,25 +1,15 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, Play } from 'lucide-react';
-import { FACEBOOK_VIDEOS, HOBBY_PILLARS, STORE_INFO } from '../data/mockData';
+import { ArrowRight, ExternalLink, Play } from 'lucide-react';
+import { COMMUNITY_VIDEO, HOBBY_PILLARS, STORE_INFO } from '../data/mockData';
 import { sfx } from '../utils/sfx';
 import { HeroShowcaseStage } from './HeroShowcaseStage';
 
 export function IntroSection({ onNavigate }) {
-  const [selectedVideoId, setSelectedVideoId] = useState(FACEBOOK_VIDEOS[0].id);
   const [showEmbed, setShowEmbed] = useState(false);
 
   // Magnetic button offset state (design-dna cursor_effects: magnetic-buttons)
   const [magnetOffset, setMagnetOffset] = useState({ x: 0, y: 0 });
   const ctaRef = useRef(null);
-
-  const activeVideo =
-    FACEBOOK_VIDEOS.find((v) => v.id === selectedVideoId) || FACEBOOK_VIDEOS[0];
-
-  const handleSelectVideo = (videoId) => {
-    sfx.playTabSwitch();
-    setSelectedVideoId(videoId);
-    setShowEmbed(false);
-  };
 
   const handleMagnetMove = (e) => {
     if (!ctaRef.current) return;
@@ -132,17 +122,17 @@ export function IntroSection({ onNavigate }) {
           <div className="relative aspect-video w-full overflow-hidden bg-zinc-950 lg:col-span-7">
             {showEmbed ? (
               <iframe
-                title={activeVideo.title}
-                src={activeVideo.embedUrl}
-                className="absolute inset-0 h-full w-full border-0"
+                title={COMMUNITY_VIDEO.title}
+                src={COMMUNITY_VIDEO.embedUrl}
+                className="absolute inset-0 h-full w-full border-0 bg-white"
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                 allowFullScreen
               />
             ) : (
-              <div key={activeVideo.id} className="animate-view-enter relative h-full w-full">
+              <div className="animate-view-enter relative h-full w-full">
                 <img
-                  src={activeVideo.thumbnail}
-                  alt={activeVideo.title}
+                  src={COMMUNITY_VIDEO.thumbnail}
+                  alt={COMMUNITY_VIDEO.title}
                   className="h-full w-full object-cover opacity-85"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/35 p-4">
@@ -152,7 +142,7 @@ export function IntroSection({ onNavigate }) {
                       sfx.playClick();
                       setShowEmbed(true);
                     }}
-                    aria-label={`Putar video ${activeVideo.title}`}
+                    aria-label={`Putar video ${COMMUNITY_VIDEO.title}`}
                     className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold text-white transition-all duration-150 hover:scale-[1.03] hover:bg-red-500 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[52px] sm:px-6 sm:text-sm"
                   >
                     <Play className="h-4 w-4 fill-current transition-transform duration-150 group-hover:scale-110" />
@@ -161,9 +151,9 @@ export function IntroSection({ onNavigate }) {
                 </div>
                 <div className="absolute inset-x-0 bottom-0 bg-zinc-950/85 px-4 py-2.5 text-xs text-zinc-200">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-semibold">{activeVideo.title}</span>
+                    <span className="truncate font-semibold">{COMMUNITY_VIDEO.title}</span>
                     <span className="shrink-0 font-mono text-[11px] tabular-nums text-zinc-400">
-                      {activeVideo.duration}
+                      {COMMUNITY_VIDEO.duration}
                     </span>
                   </div>
                 </div>
@@ -176,34 +166,21 @@ export function IntroSection({ onNavigate }) {
               <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-red-600">
                 Video Dokumentasi · Rickiest Toys
               </span>
-              <h2 className="text-lg font-bold text-zinc-950 sm:text-xl">{activeVideo.title}</h2>
-              <p className="text-sm leading-relaxed text-zinc-600">{activeVideo.caption}</p>
+              <h2 className="text-lg font-bold text-zinc-950 sm:text-xl">{COMMUNITY_VIDEO.title}</h2>
+              <p className="text-sm leading-relaxed text-zinc-600">{COMMUNITY_VIDEO.caption}</p>
             </div>
 
-            <div className="space-y-2 border-t border-zinc-200 pt-4">
-              <p className="text-xs font-semibold text-zinc-500">Pilih video dokumentasi:</p>
-              <div className="flex flex-col gap-2">
-                {FACEBOOK_VIDEOS.map((vid) => {
-                  const isCurrent = vid.id === activeVideo.id;
-                  return (
-                    <button
-                      key={vid.id}
-                      type="button"
-                      onClick={() => handleSelectVideo(vid.id)}
-                      className={`flex min-h-[44px] min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
-                        isCurrent
-                          ? 'border-red-300 bg-red-50 text-red-700'
-                          : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950'
-                      }`}
-                    >
-                      <span className="truncate">{vid.title}</span>
-                      <span className="shrink-0 font-mono text-[10px] text-zinc-500">
-                        {vid.duration.split('·')[0].trim()}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="border-t border-zinc-200 pt-4">
+              <a
+                href={COMMUNITY_VIDEO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sfx.playClick()}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-800 transition-all duration-150 hover:border-red-300 hover:bg-red-50 hover:text-red-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:w-auto"
+              >
+                <span>Buka Reels di Instagram</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
