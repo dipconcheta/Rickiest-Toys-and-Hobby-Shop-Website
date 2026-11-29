@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Clean Warm Surface + Soft Floating Gacha Capsules & Blind-Box Silhouettes (Opsi 3).
- * Eliminates all grid lines, blueprint connectors, and wireframes in favor of a warm
- * retail off-white canvas with gentle matte capsules and blind-box silhouettes.
+ * Full-Screen Warm Toy-Shop Backdrop (Opsi 3 Extended).
+ * Uses a stratified grid distribution across 100% of the viewport (left, center, right, top, bottom)
+ * with 5 clean solid-matte hobby motifs matching Rickiest Toys' categories:
+ * - Gacha capsules, Blind boxes, Collectible TCG cards, Board-game dice, and Mecha crests.
+ * Zero grid lines, zero blueprint connectors, zero heavy wireframes.
  */
 export function AmbientHobbyBackdrop() {
   const canvasRef = useRef(null);
@@ -22,7 +24,48 @@ export function AmbientHobbyBackdrop() {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const resize = () => {
+    const MOTIFS = ['capsule', 'blindbox', 'tcgcard', 'die', 'mecha'];
+
+    const createItems = (w, h) => {
+      const isMobile = w < 640;
+      const cols = isMobile ? 4 : 6;
+      const rows = isMobile ? 4 : 5;
+      const total = cols * rows; // 30 desktop, 16 mobile
+
+      return Array.from({ length: total }, (_, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const hashA = Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1;
+        const hashB = Math.abs(Math.sin((i + 1) * 78.233) * 19341.123) % 1;
+
+        const x = ((col + 0.18 + hashA * 0.64) / cols) * w;
+        const y = ((row + 0.18 + hashB * 0.64) / rows) * h;
+
+        const isCrimson = i % 2 === 0;
+        const size = 15 + (i % 4) * 3.5;
+
+        return {
+          x,
+          y,
+          ox: 0,
+          oy: 0,
+          size,
+          vy: -(0.1 + (i % 5) * 0.025),
+          swayAmp: 0.11 + (i % 3) * 0.04,
+          swayFreq: 0.008 + (i % 4) * 0.002,
+          phase: i * 1.07,
+          rot: ((i * 0.37) % 0.6) - 0.3,
+          vrot: (i % 2 === 0 ? 1 : -1) * 0.0011,
+          depth: 0.4 + (i % 4) * 0.18,
+          kind: MOTIFS[i % MOTIFS.length],
+          isCrimson,
+        };
+      });
+    };
+
+    const syncCanvasSize = () => {
+      const prevW = width || 1;
+      const prevH = height || 1;
       width = window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -31,10 +74,21 @@ export function AmbientHobbyBackdrop() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (items) {
+        const sx = width / prevW;
+        const sy = height / prevH;
+        for (const item of items) {
+          item.x *= sx;
+          item.y *= sy;
+        }
+      }
     };
 
-    resize();
-    window.addEventListener('resize', resize);
+    let items = null;
+    syncCanvasSize();
+    items = createItems(width, height);
+    window.addEventListener('resize', syncCanvasSize);
 
     const pointer = {
       x: -9999,
@@ -77,117 +131,154 @@ export function AmbientHobbyBackdrop() {
     window.addEventListener('pointerleave', handlePointerLeave);
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
 
-    const count = width < 640 ? 10 : 16;
-
-    const items = Array.from({ length: count }, (_, i) => {
-      const isCapsule = i % 3 !== 0; // ~65% capsule, ~35% blindbox
-      const isCrimson = i % 2 === 0;
-      const radius = 16 + (i % 4) * 4; // 16..28px for capsules
-      const boxSize = 18 + (i % 3) * 4; // 18..26px for blind boxes
-
-      return {
-        x: ((i * 197.3 + 47) % 100) * 0.01 * width,
-        y: ((i * 131.7 + 29) % 100) * 0.01 * height,
-        ox: 0,
-        oy: 0,
-        size: isCapsule ? radius : boxSize,
-        vy: -(0.1 + (i % 5) * 0.025), // calm upward drift -0.10 to -0.20
-        swayAmp: 0.12 + (i % 3) * 0.04,
-        swayFreq: 0.008 + (i % 4) * 0.002,
-        phase: i * 1.15,
-        rot: ((i * 0.45) % 0.7) - 0.35,
-        vrot: (i % 2 === 0 ? 1 : -1) * 0.0012,
-        depth: 0.45 + (i % 4) * 0.18,
-        kind: isCapsule ? 'capsule' : 'blindbox',
-        isCrimson,
-      };
-    });
-
-    const drawCapsule = (item, drawX, drawY) => {
-      const r = item.size;
-      ctx.save();
-      ctx.translate(drawX, drawY);
-      ctx.rotate(item.rot);
-
-      // Top hemisphere dome
-      ctx.beginPath();
-      ctx.arc(0, 0, r, Math.PI, 0, false);
-      ctx.closePath();
-      ctx.fillStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.16)' : 'rgba(120, 113, 108, 0.14)';
-      ctx.fill();
-
-      // Bottom hemisphere matte white
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI, false);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.fill();
-
-      // Outer capsule border
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.22)' : 'rgba(113, 113, 122, 0.18)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      // Subtle equator seam
-      ctx.beginPath();
-      ctx.moveTo(-r + 1, 0);
-      ctx.lineTo(r - 1, 0);
-      ctx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      // Small center clasp dot
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.max(2.4, r * 0.14), 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(24, 24, 27, 0.12)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Tiny soft white specular arc on upper-left dome
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.68, Math.PI * 1.15, Math.PI * 1.42, false);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      ctx.restore();
-    };
-
-    const drawBlindBox = (item, drawX, drawY) => {
-      const s = item.size * 1.7; // full square side ~30-44px for clean silhouette
-      const half = s / 2;
-      const radius = 6;
+    const drawMotif = (item, drawX, drawY) => {
+      const s = item.size;
+      const crimsonTint = 'rgba(220, 38, 38, 0.18)';
+      const stoneTint = 'rgba(120, 113, 108, 0.14)';
+      const crimsonStroke = 'rgba(220, 38, 38, 0.25)';
+      const neutralStroke = 'rgba(113, 113, 122, 0.21)';
+      const matteWhite = 'rgba(255, 255, 255, 0.85)';
 
       ctx.save();
       ctx.translate(drawX, drawY);
       ctx.rotate(item.rot);
 
-      // Soft warm matte body
-      ctx.beginPath();
-      ctx.roundRect(-half, -half, s, s, radius);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-      ctx.fill();
-      ctx.strokeStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.18)' : 'rgba(113, 113, 122, 0.15)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+      if (item.kind === 'capsule') {
+        const r = s * 0.92;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fillStyle = item.isCrimson ? crimsonTint : stoneTint;
+        ctx.fill();
 
-      // Thin ribbon stripe along top
-      const bandH = Math.max(5, s * 0.2);
-      ctx.beginPath();
-      ctx.roundRect(-half + 2, -half + 2, s - 4, bandH, [4, 4, 1, 1]);
-      ctx.fillStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.16)' : 'rgba(120, 113, 108, 0.12)';
-      ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI, false);
+        ctx.closePath();
+        ctx.fillStyle = matteWhite;
+        ctx.fill();
 
-      // Center mystery dot / badge accent
-      ctx.beginPath();
-      ctx.arc(0, half * 0.22, Math.max(2.6, s * 0.11), 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(220, 38, 38, 0.18)';
-      ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = item.isCrimson ? crimsonStroke : neutralStroke;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-r + 1, 0);
+        ctx.lineTo(r - 1, 0);
+        ctx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(2.2, r * 0.14), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(24, 24, 27, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.66, Math.PI * 1.14, Math.PI * 1.42, false);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      } else if (item.kind === 'blindbox') {
+        const boxW = s * 1.55;
+        const half = boxW / 2;
+
+        ctx.beginPath();
+        ctx.roundRect(-half, -half, boxW, boxW, 6);
+        ctx.fillStyle = matteWhite;
+        ctx.fill();
+        ctx.strokeStyle = item.isCrimson ? crimsonStroke : neutralStroke;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        const bandH = Math.max(5, boxW * 0.22);
+        ctx.beginPath();
+        ctx.roundRect(-half + 2, -half + 2, boxW - 4, bandH, [4, 4, 1, 1]);
+        ctx.fillStyle = item.isCrimson ? crimsonTint : stoneTint;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, half * 0.22, Math.max(2.4, boxW * 0.1), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.2)';
+        ctx.fill();
+      } else if (item.kind === 'tcgcard') {
+        const cw = s * 1.1;
+        const ch = s * 1.55;
+
+        ctx.beginPath();
+        ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 4);
+        ctx.fillStyle = matteWhite;
+        ctx.fill();
+        ctx.strokeStyle = item.isCrimson ? crimsonStroke : neutralStroke;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(-cw / 2 + 3.5, -ch / 2 + 4, cw - 7, ch * 0.52, 2.5);
+        ctx.fillStyle = item.isCrimson ? crimsonTint : stoneTint;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cw / 2 - 5.5, -ch / 2 + 6, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.26)';
+        ctx.fill();
+      } else if (item.kind === 'die') {
+        const d = s * 1.35;
+        const off = d * 0.25;
+        const pipR = Math.max(1.5, d * 0.08);
+
+        ctx.beginPath();
+        ctx.roundRect(-d / 2, -d / 2, d, d, 5);
+        ctx.fillStyle = matteWhite;
+        ctx.fill();
+        ctx.strokeStyle = item.isCrimson ? crimsonStroke : neutralStroke;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        const pips = [
+          [-off, -off],
+          [off, -off],
+          [0, 0],
+          [-off, off],
+          [off, off],
+        ];
+        ctx.fillStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.28)' : 'rgba(82, 82, 91, 0.26)';
+        for (const [px, py] of pips) {
+          ctx.beginPath();
+          ctx.arc(px, py, pipR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Solid-matte Mecha / Model Kit Shield Crest
+        const r = s * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.78, -r * 0.2);
+        ctx.lineTo(r * 0.55, r * 0.78);
+        ctx.lineTo(0, r * 1.02);
+        ctx.lineTo(-r * 0.55, r * 0.78);
+        ctx.lineTo(-r * 0.78, -r * 0.2);
+        ctx.closePath();
+        ctx.fillStyle = matteWhite;
+        ctx.fill();
+        ctx.strokeStyle = item.isCrimson ? crimsonStroke : neutralStroke;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.52);
+        ctx.lineTo(r * 0.36, 0);
+        ctx.lineTo(0, r * 0.52);
+        ctx.lineTo(-r * 0.36, 0);
+        ctx.closePath();
+        ctx.fillStyle = crimsonTint;
+        ctx.fill();
+      }
 
       ctx.restore();
     };
@@ -219,7 +310,7 @@ export function AmbientHobbyBackdrop() {
         ctx.restore();
       }
 
-      const pad = 48;
+      const pad = 44;
       const influenceRadius = 130;
 
       for (const item of items) {
@@ -233,7 +324,6 @@ export function AmbientHobbyBackdrop() {
           if (item.y < -pad) item.y = height + pad;
           if (item.y > height + pad) item.y = -pad;
 
-          // Soft repulsion nudge within 130px (no connecting lines)
           if (pointer.active) {
             const dx = item.x - pointer.x;
             const dy = item.y - pointer.y;
@@ -255,12 +345,7 @@ export function AmbientHobbyBackdrop() {
 
         const drawX = item.x + item.ox + pointer.px * item.depth;
         const drawY = item.y + item.oy + pointer.py * item.depth;
-
-        if (item.kind === 'capsule') {
-          drawCapsule(item, drawX, drawY);
-        } else {
-          drawBlindBox(item, drawX, drawY);
-        }
+        drawMotif(item, drawX, drawY);
       }
 
       if (!prefersReduced) {
@@ -272,7 +357,7 @@ export function AmbientHobbyBackdrop() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('pointerdown', handlePointerDown);

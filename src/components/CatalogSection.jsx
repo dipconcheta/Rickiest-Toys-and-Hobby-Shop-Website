@@ -152,8 +152,8 @@ export function CatalogSection({ initialCategory = 'all' }) {
           Katalog Produk ({PRODUCTS.length} Item)
         </h1>
         <p className="max-w-prose text-sm text-zinc-600">
-          Koleksi resmi dari etalase Tokopedia Rickiest Toys Palembang. Klik foto produk untuk
-          inspeksi kemasan lebih dekat.
+          Koleksi resmi Rickiest Toys &amp; Hobby Shop. Klik foto produk untuk inspeksi kemasan lebih
+          dekat.
         </p>
       </div>
 
@@ -289,7 +289,7 @@ export function CatalogSection({ initialCategory = 'all' }) {
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-xs font-semibold text-white transition-all duration-150 hover:bg-red-700 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                   >
                     <TokopediaLogo className="h-4 w-4 shrink-0" />
-                    <span>Beli di Tokopedia Resmi</span>
+                    <span>Beli di Tokopedia</span>
                   </a>
                   <a
                     href={buildWhatsappUrl(inspectProduct.name)}

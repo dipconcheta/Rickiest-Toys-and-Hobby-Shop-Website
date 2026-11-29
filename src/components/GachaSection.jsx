@@ -387,7 +387,7 @@ export function GachaSection({ onNavigateCatalog }) {
       {/* Compact Page Header */}
       <div className="space-y-1.5">
         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-red-600">
-          Kotak Asli Etalase Tokopedia · Rickiest Toys
+          Koleksi Blind Box · Rickiest Toys
         </span>
         <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
           Simulator Blind Box &amp; Koleksi
