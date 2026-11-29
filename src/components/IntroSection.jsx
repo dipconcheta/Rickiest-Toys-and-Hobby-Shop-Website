@@ -5,11 +5,20 @@ import { sfx } from '../utils/sfx';
 import { HeroShowcaseStage } from './HeroShowcaseStage';
 
 export function IntroSection({ onNavigate }) {
-  const [showEmbed, setShowEmbed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef(null);
 
   // Magnetic button offset state (design-dna cursor_effects: magnetic-buttons)
   const [magnetOffset, setMagnetOffset] = useState({ x: 0, y: 0 });
   const ctaRef = useRef(null);
+
+  const handleStartVideo = () => {
+    sfx.playClick();
+    setIsPlaying(true);
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
 
   const handleMagnetMove = (e) => {
     if (!ctaRef.current) return;
@@ -116,39 +125,31 @@ export function IntroSection({ onNavigate }) {
         </div>
       </section>
 
-      {/* Uniform 16:9 Store & Community Video Showcase */}
+      {/* Native MP4 Store & Community Video Showcase */}
       <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-          <div className="relative aspect-video w-full overflow-hidden bg-zinc-950 lg:col-span-7">
-            {showEmbed ? (
-              <iframe
-                title={COMMUNITY_VIDEO.title}
-                src={COMMUNITY_VIDEO.embedUrl}
-                className="absolute inset-0 h-full w-full border-0 bg-white"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            ) : (
-              <div className="animate-view-enter relative h-full w-full">
-                <img
-                  src={COMMUNITY_VIDEO.thumbnail}
-                  alt={COMMUNITY_VIDEO.title}
-                  className="h-full w-full object-cover opacity-85"
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/35 p-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.playClick();
-                      setShowEmbed(true);
-                    }}
-                    aria-label={`Putar video ${COMMUNITY_VIDEO.title}`}
-                    className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold text-white transition-all duration-150 hover:scale-[1.03] hover:bg-red-500 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[52px] sm:px-6 sm:text-sm"
-                  >
-                    <Play className="h-4 w-4 fill-current transition-transform duration-150 group-hover:scale-110" />
-                    <span>Putar Video</span>
-                  </button>
-                </div>
+          <div className="relative h-[380px] w-full overflow-hidden bg-zinc-950 sm:h-[440px] lg:col-span-7">
+            <video
+              ref={videoRef}
+              src={COMMUNITY_VIDEO.videoSrc}
+              poster={COMMUNITY_VIDEO.thumbnail}
+              controls={isPlaying}
+              playsInline
+              preload="metadata"
+              onPlay={() => setIsPlaying(true)}
+              className="h-full w-full object-contain bg-zinc-950"
+            />
+            {!isPlaying && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-950/40 p-4">
+                <button
+                  type="button"
+                  onClick={handleStartVideo}
+                  aria-label={`Putar video ${COMMUNITY_VIDEO.title}`}
+                  className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white transition-all duration-150 hover:scale-[1.03] hover:bg-red-500 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Play className="h-4 w-4 fill-current transition-transform duration-150 group-hover:scale-110" />
+                  <span>Putar Video</span>
+                </button>
                 <div className="absolute inset-x-0 bottom-0 bg-zinc-950/85 px-4 py-2.5 text-xs text-zinc-200">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate font-semibold">{COMMUNITY_VIDEO.title}</span>
@@ -178,7 +179,7 @@ export function IntroSection({ onNavigate }) {
                 onClick={() => sfx.playClick()}
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-800 transition-all duration-150 hover:border-red-300 hover:bg-red-50 hover:text-red-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:w-auto"
               >
-                <span>Buka Reels di Instagram</span>
+                <span>Lihat Postingan Asli di Instagram</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>

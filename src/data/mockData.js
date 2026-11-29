@@ -51,12 +51,12 @@ export const HOBBY_PILLARS = [
 export const COMMUNITY_VIDEO = {
   id: 'ig-reel-rickiest',
   title: 'Dokumentasi Toko & Komunitas Rickiest Toys',
-  duration: 'Reels · Instagram',
+  duration: 'Video · MP4',
   caption:
     'Intip suasana toko, keseruan komunitas hobi, serta koleksi blind box, model kit, dan kartu TCG resmi di Rickiest Toys & Hobby Shop Palembang.',
   thumbnail: '/images/hero-showcase.jpg',
+  videoSrc: '/videos/rickiest-reel.mp4',
   instagramUrl: 'https://www.instagram.com/reel/DMHZ-vEy1FE/?cnvx=MWJ6MGRpMmxydnFzMA==',
-  embedUrl: 'https://www.instagram.com/reel/DMHZ-vEy1FE/embed/',
 };
 
 export const GACHA_BOX_SERIES = [
