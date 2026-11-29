@@ -92,8 +92,8 @@ export function IntroSection({ onNavigate }) {
         </div>
       </section>
 
-      {/* Koleksi Unggulan Grid with 1/3 Stagger & Follow-Through Arrow */}
-      <section className="space-y-4">
+      {/* Koleksi Unggulan Section Band (Opsi C Visual Rhythm Framing) */}
+      <section className="space-y-4 rounded-2xl border border-zinc-200/90 bg-zinc-100/75 p-5 backdrop-blur-[2px] sm:p-7">
         <div>
           <h2 className="text-lg font-bold text-zinc-950 sm:text-xl">Koleksi Unggulan</h2>
           <p className="text-sm text-zinc-600">

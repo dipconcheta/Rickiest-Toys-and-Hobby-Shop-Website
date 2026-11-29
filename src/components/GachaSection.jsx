@@ -418,16 +418,41 @@ export function GachaSection({ onNavigateCatalog }) {
         ) : (
           /* Revealed Collectible Card with Staged Follow-Through */
           <div className="animate-reveal-enter grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-            <div className="sm:col-span-5">
+            <div className="sm:col-span-5" style={{ perspective: '900px' }}>
               <div
-                className={`overflow-hidden rounded-xl border-2 bg-zinc-50 ${
-                  pulledItem.rarity === 'SECRET_CHASE' ? 'border-red-500' : 'border-zinc-200'
-                }`}
+                onPointerMove={handleBoxPointerMove}
+                onPointerLeave={handleBoxPointerLeave}
+                style={
+                  tilt.active
+                    ? {
+                        transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.02)`,
+                        transition: 'transform 85ms cubic-bezier(0.2, 0, 0, 1)',
+                      }
+                    : {
+                        transition: 'transform 240ms cubic-bezier(0.2, 0, 0, 1)',
+                      }
+                }
+                className={`relative overflow-hidden rounded-xl border-2 ${
+                  currentSeries.imageFit === 'contain' ? 'bg-zinc-950 p-2.5' : 'bg-zinc-50'
+                } ${pulledItem.rarity === 'SECRET_CHASE' ? 'border-red-500' : 'border-zinc-200'}`}
               >
                 <img
                   src={pulledItem.image}
                   alt={pulledItem.characterName}
-                  className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-[1.04]"
+                  draggable={false}
+                  className={`aspect-square w-full ${
+                    currentSeries.imageFit === 'contain'
+                      ? 'rounded-lg object-contain'
+                      : 'object-cover'
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+                  style={{
+                    opacity: tilt.active ? 0.28 : 0,
+                    background: `radial-gradient(circle at ${tilt.sheenX}% ${tilt.sheenY}%, rgba(255,255,255,0.85), transparent 58%)`,
+                  }}
                 />
               </div>
             </div>
@@ -549,7 +574,11 @@ export function GachaSection({ onNavigateCatalog }) {
                   <img
                     src={item.image}
                     alt={item.characterName}
-                    className="h-10 w-10 shrink-0 rounded-md border border-zinc-200 object-cover"
+                    className={`h-10 w-10 shrink-0 rounded-md border border-zinc-200 ${
+                      currentSeries.imageFit === 'contain'
+                        ? 'bg-zinc-950 object-contain p-0.5'
+                        : 'object-cover'
+                    }`}
                   />
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-zinc-900">{item.characterName}</p>
