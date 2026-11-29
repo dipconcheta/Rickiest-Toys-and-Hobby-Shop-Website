@@ -51,6 +51,22 @@
   button:disabled {
     cursor: not-allowed;
   }
+
+  /* Sembunyikan badge / drawer / widget feedback Netlify bawaan */
+  netlify-drawer,
+  [data-netlify-drawer],
+  #netlify-drawer,
+  iframe[src*="netlify.com/feedback"],
+  iframe[id*="netlify"],
+  div[class*="netlify-drawer"],
+  div[id*="netlify-drawer"],
+  .netlify-badge,
+  #netlify-badge {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 }
 
 /* 1. View & Section Choreography (Decelerate Entrance, Never Linear) */
