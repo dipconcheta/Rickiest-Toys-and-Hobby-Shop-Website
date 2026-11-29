@@ -236,7 +236,7 @@ export function EventRadarSection() {
                 strokeWidth="1.5"
                 strokeDasharray="6 4"
               />
-              <text x="216" y="136" fill="#B91C1C" fontSize="9.5" fontWeight="700" letterSpacing="1">
+              <text x="216" y="136" fill="#B91C1C" fontSize="9" fontWeight="700" letterSpacing="0.5">
                 AREA PAMERAN · MAIN ATRIUM (400 m²)
               </text>
 
@@ -324,8 +324,13 @@ export function EventRadarSection() {
                 onClick={() => handleSelectRoute('escalator')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('escalator')}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelectRoute('escalator');
+                  }
+                }}
+                className="cursor-pointer outline-none focus:outline-none [&:focus-visible>rect]:stroke-red-600 [&:focus-visible>rect]:stroke-[2.5]"
               >
                 <rect
                   x="392"
@@ -350,8 +355,13 @@ export function EventRadarSection() {
                 onClick={() => handleSelectRoute('east-parking')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('east-parking')}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelectRoute('east-parking');
+                  }
+                }}
+                className="cursor-pointer outline-none focus:outline-none [&:focus-visible>rect]:stroke-red-600 [&:focus-visible>rect]:stroke-[2.5]"
               >
                 <rect
                   x="530"
@@ -376,20 +386,25 @@ export function EventRadarSection() {
                 onClick={() => handleSelectRoute('entrance')}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleSelectRoute('entrance')}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelectRoute('entrance');
+                  }
+                }}
+                className="cursor-pointer outline-none focus:outline-none [&:focus-visible>rect]:stroke-red-600 [&:focus-visible>rect]:stroke-[2.5]"
               >
                 <rect
-                  x="232"
+                  x="196"
                   y="318"
-                  width="196"
+                  width="268"
                   height="38"
                   rx="8"
                   fill={selectedRouteId === 'entrance' ? '#FEF2F2' : '#FFFFFF'}
                   stroke={selectedRouteId === 'entrance' ? '#DC2626' : '#94A3B8'}
                   strokeWidth={selectedRouteId === 'entrance' ? '2' : '1.5'}
                 />
-                <text x="330" y="341" textAnchor="middle" fill="#09090B" fontSize="10" fontWeight="700">
+                <text x="330" y="340" textAnchor="middle" fill="#09090B" fontSize="9.5" fontWeight="700">
                   PINTU UTAMA · LOBBY SELATAN (JL. POM IX)
                 </text>
               </g>
