@@ -128,7 +128,7 @@ export function IntroSection({ onNavigate }) {
       {/* Native MP4 Store & Community Video Showcase */}
       <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-          <div className="relative h-[380px] w-full overflow-hidden bg-zinc-950 sm:h-[440px] lg:col-span-7">
+          <div className="relative aspect-video w-full overflow-hidden bg-zinc-950 lg:col-span-7">
             <video
               ref={videoRef}
               src={COMMUNITY_VIDEO.videoSrc}
@@ -137,7 +137,7 @@ export function IntroSection({ onNavigate }) {
               playsInline
               preload="metadata"
               onPlay={() => setIsPlaying(true)}
-              className="h-full w-full object-contain bg-zinc-950"
+              className="h-full w-full object-cover bg-zinc-950"
             />
             {!isPlaying && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-950/40 p-4">
