@@ -81,7 +81,7 @@ export function EventRadarSection() {
               {ACTIVE_EVENT.status} · {ACTIVE_EVENT.boothCode}
             </span>
             <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
-              Denah Pameran @ {ACTIVE_EVENT.mallName}
+              Denah Pameran {ACTIVE_EVENT.mallName}
             </h1>
             <p className="max-w-prose text-sm text-zinc-600">
               Pilih titik masuk Anda pada denah interaktif di bawah untuk menyimulasikan rute

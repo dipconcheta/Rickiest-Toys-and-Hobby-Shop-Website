@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
 import { RickiestLogo } from './BrandLogos';
 
-export function Header({ tabs, activeTab, onTabChange, soundEnabled, onToggleSound }) {
+export function Header({ tabs, activeTab, onTabChange }) {
   const navRef = useRef(null);
   const btnRefs = useRef({});
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
@@ -81,23 +80,8 @@ export function Header({ tabs, activeTab, onTabChange, soundEnabled, onToggleSou
           })}
         </nav>
 
-        {/* Sound Effects Toggle & Quick Contact Link */}
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleSound}
-            aria-pressed={soundEnabled}
-            aria-label={soundEnabled ? 'Matikan efek suara interaktif' : 'Aktifkan efek suara interaktif'}
-            title={soundEnabled ? 'Efek Suara: Aktif' : 'Efek Suara: Nonaktif'}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
-              soundEnabled
-                ? 'border-zinc-300 bg-white text-zinc-800 hover:border-red-400 hover:text-red-600'
-                : 'border-zinc-200 bg-zinc-100 text-zinc-400 hover:text-zinc-700'
-            }`}
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-
+        {/* Quick Contact Link */}
+        <div className="flex shrink-0 items-center">
           <a
             href="#kontak-toko"
             className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-300 bg-white px-3.5 text-xs font-semibold text-zinc-800 transition-all duration-150 hover:border-red-400 hover:text-red-700 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"

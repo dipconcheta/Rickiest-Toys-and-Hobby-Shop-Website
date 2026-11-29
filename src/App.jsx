@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Gift, Home, MapPin, ShoppingBag } from 'lucide-react';
+import { AmbientHobbyBackdrop } from './components/AmbientHobbyBackdrop';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { IntroSection } from './components/IntroSection';
@@ -19,7 +20,6 @@ const TABS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState('intro');
   const [catalogCategory, setCatalogCategory] = useState('all');
-  const [soundEnabled, setSoundEnabled] = useState(true);
 
   const handleTabChange = (tabId, categorySlug) => {
     if (tabId !== activeTab || categorySlug) {
@@ -32,35 +32,20 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleToggleSound = () => {
-    const next = !soundEnabled;
-    setSoundEnabled(next);
-    sfx.setEnabled(next);
-    if (next) {
-      sfx.playTabSwitch();
-    }
-  };
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-zinc-950">
-      <Header
-        tabs={TABS}
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        soundEnabled={soundEnabled}
-        onToggleSound={handleToggleSound}
-      />
+    <div className="relative flex min-h-screen flex-col bg-[#FAFAFA] text-zinc-950">
+      <AmbientHobbyBackdrop />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      <Header tabs={TABS} activeTab={activeTab} onTabChange={handleTabChange} />
+
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
         <div key={`${activeTab}-${catalogCategory}`} className="animate-view-enter">
           {activeTab === 'intro' && <IntroSection onNavigate={handleTabChange} />}
           {activeTab === 'gacha' && (
             <GachaSection onNavigateCatalog={() => handleTabChange('catalog', 'blind-box')} />
           )}
           {activeTab === 'radar' && <EventRadarSection />}
-          {activeTab === 'catalog' && (
-            <CatalogSection initialCategory={catalogCategory} />
-          )}
+          {activeTab === 'catalog' && <CatalogSection initialCategory={catalogCategory} />}
         </div>
       </main>
 

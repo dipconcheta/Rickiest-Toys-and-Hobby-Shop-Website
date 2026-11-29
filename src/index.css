@@ -233,7 +233,65 @@
   animation: beacon-ring 1.8s ease-out infinite;
 }
 
-/* 4. Accessibility & Low-Motion Fallback (Design DNA + Motion Design Requirement) */
+/* 4. Hobby Cutting-Mat Background Grid & Custom Hero Showcase Animations */
+.hobby-cutting-mat {
+  background-image:
+    linear-gradient(to right, rgba(220, 38, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 38, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(228, 228, 231, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(228, 228, 231, 0.7) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+
+@keyframes hero-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 3.8s var(--ease-ambient) infinite;
+}
+
+.animate-hero-float-slow {
+  animation: hero-float 4.6s var(--ease-ambient) infinite;
+}
+
+.animate-hero-float-delayed {
+  animation: hero-float 4.2s var(--ease-ambient) infinite;
+  animation-delay: -1.4s;
+}
+
+@keyframes wing-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+}
+
+.animate-wing-breathe {
+  animation: wing-breathe 3.6s var(--ease-ambient) infinite;
+}
+
+@keyframes lid-peek {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-lid-peek {
+  animation: lid-peek 3.2s var(--ease-ambient) infinite;
+}
+
+/* 5. Accessibility & Low-Motion Fallback (Design DNA + Motion Design Requirement) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -52,7 +52,7 @@ export const FACEBOOK_VIDEOS = [
   {
     id: 'vid-blokees',
     title: 'Keseruan Lomba Rakit Blokees Palembang',
-    duration: 'Reels · 348 tayangan',
+    duration: 'Lomba · 01:15',
     caption:
       'Keseruan lomba rakit Blokees bersama komunitas Palembang. Terima kasih buat yang sudah berpartisipasi dan selamat kepada para pemenang!',
     thumbnail: '/images/fb/fb-blokees-lomba.jpg',
@@ -63,7 +63,7 @@ export const FACEBOOK_VIDEOS = [
   {
     id: 'vid-blindbox',
     title: 'Live Unboxing Blind Box & Secret Pull',
-    duration: 'Live · 873 tayangan',
+    duration: 'Unboxing · Live',
     caption:
       'Sesi live unboxing langsung di Rickiest Toys Palembang—intip reaksi seru saat membuka kotak misteri dan menemukan varian Secret!',
     thumbnail: '/images/fb/fb-blindbox-live.jpg',
@@ -74,7 +74,7 @@ export const FACEBOOK_VIDEOS = [
   {
     id: 'vid-giveaway',
     title: 'Pengumuman Pemenang Giveaway Gunpla HG Origin',
-    duration: 'Video · 520 tayangan',
+    duration: 'Giveaway · Highlight',
     caption:
       'Pengumuman pemenang giveaway Gunpla HG Origin Waff langsung dari tim Rickiest Toys & Hobby Shop Palembang.',
     thumbnail: '/images/fb/fb-gunpla-wingzero.jpg',

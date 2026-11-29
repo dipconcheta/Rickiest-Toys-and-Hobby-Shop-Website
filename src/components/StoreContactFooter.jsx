@@ -51,7 +51,7 @@ export function StoreContactFooter() {
   return (
     <footer
       id="kontak-toko"
-      className="mt-12 border-t border-zinc-200 bg-white pb-24 pt-8 md:pb-8"
+      className="relative z-10 mt-12 border-t border-zinc-200 bg-white pb-24 pt-8 md:pb-8"
     >
       <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
