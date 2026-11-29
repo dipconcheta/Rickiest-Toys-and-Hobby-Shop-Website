@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Interactive Hobby Physics Field (Opsi C) for Rickiest Toys & Hobby Shop.
- * Renders crisp, clearly visible hobby motifs (blind-box cubes, TCG card frames,
- * mecha reticles, armor hexagons, and board-game dice) over a cutting-mat grid.
- *
- * Interactive Behaviors:
- * - Cursor Magnetic Repulsion & Blueprint Connector Lines within 165px radius
- * - Click Ripple Wave expanding in Rickiest Crimson with outward velocity impulse
- * - Smooth damped spring return & automatic prefers-reduced-motion static fallback
+ * Clean Warm Surface + Soft Floating Gacha Capsules & Blind-Box Silhouettes (Opsi 3).
+ * Eliminates all grid lines, blueprint connectors, and wireframes in favor of a warm
+ * retail off-white canvas with gentle matte capsules and blind-box silhouettes.
  */
 export function AmbientHobbyBackdrop() {
   const canvasRef = useRef(null);
@@ -57,7 +52,7 @@ export function AmbientHobbyBackdrop() {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.active = true;
-      pointer.tx = (e.clientX / Math.max(width, 1) - 0.5) * 18;
+      pointer.tx = (e.clientX / Math.max(width, 1) - 0.5) * 14;
       pointer.ty = (e.clientY / Math.max(height, 1) - 0.5) * 14;
     };
 
@@ -72,203 +67,165 @@ export function AmbientHobbyBackdrop() {
       ripples.push({
         x: e.clientX,
         y: e.clientY,
-        radius: 6,
-        alpha: 0.45,
+        radius: 10,
+        alpha: 0.12,
       });
-      if (ripples.length > 5) ripples.shift();
-
-      // Impart outward velocity impulse to nearby motifs
-      for (const item of items) {
-        const dx = item.x - e.clientX;
-        const dy = item.y - e.clientY;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < 210) {
-          const force = ((210 - dist) / 210) * 6.5;
-          item.ox += (dx / dist) * force * 6;
-          item.oy += (dy / dist) * force * 6;
-          item.vrot += (item.vrot >= 0 ? 1 : -1) * 0.014;
-        }
-      }
+      if (ripples.length > 4) ripples.shift();
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('pointerleave', handlePointerLeave);
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
 
-    const SHAPES = ['cube', 'card', 'die', 'crosshair', 'hex'];
-    const count = width < 640 ? 18 : 28;
+    const count = width < 640 ? 10 : 16;
 
     const items = Array.from({ length: count }, (_, i) => {
-      const isAccent = i % 3 === 0;
+      const isCapsule = i % 3 !== 0; // ~65% capsule, ~35% blindbox
+      const isCrimson = i % 2 === 0;
+      const radius = 16 + (i % 4) * 4; // 16..28px for capsules
+      const boxSize = 18 + (i % 3) * 4; // 18..26px for blind boxes
+
       return {
-        x: ((i * 197.3) % 100) * 0.01 * width,
-        y: ((i * 131.7) % 100) * 0.01 * height,
+        x: ((i * 197.3 + 47) % 100) * 0.01 * width,
+        y: ((i * 131.7 + 29) % 100) * 0.01 * height,
         ox: 0,
         oy: 0,
-        scale: 1,
-        size: 18 + (i % 5) * 5.2,
-        vx: (i % 2 === 0 ? 1 : -1) * (0.14 + (i % 4) * 0.06),
-        vy: -0.14 - (i % 3) * 0.065,
-        rot: (i * 0.7) % (Math.PI * 2),
-        vrot: (i % 2 === 0 ? 1 : -1) * (0.0022 + (i % 3) * 0.001),
-        baseVrot: (i % 2 === 0 ? 1 : -1) * (0.0022 + (i % 3) * 0.001),
-        depth: 0.4 + (i % 4) * 0.25,
-        shape: SHAPES[i % SHAPES.length],
-        isAccent,
+        size: isCapsule ? radius : boxSize,
+        vy: -(0.1 + (i % 5) * 0.025), // calm upward drift -0.10 to -0.20
+        swayAmp: 0.12 + (i % 3) * 0.04,
+        swayFreq: 0.008 + (i % 4) * 0.002,
+        phase: i * 1.15,
+        rot: ((i * 0.45) % 0.7) - 0.35,
+        vrot: (i % 2 === 0 ? 1 : -1) * 0.0012,
+        depth: 0.45 + (i % 4) * 0.18,
+        kind: isCapsule ? 'capsule' : 'blindbox',
+        isCrimson,
       };
     });
 
-    const drawShape = (item, drawX, drawY, proximity) => {
+    const drawCapsule = (item, drawX, drawY) => {
+      const r = item.size;
       ctx.save();
       ctx.translate(drawX, drawY);
       ctx.rotate(item.rot);
-      ctx.scale(item.scale, item.scale);
 
-      const useHighlight = item.isAccent || proximity > 0.12;
-      const strokeAlpha = useHighlight
-        ? Math.min(0.68, 0.34 + proximity * 0.34)
-        : 0.25;
-      const fillAlpha = useHighlight
-        ? Math.min(0.7, 0.48 + proximity * 0.22)
-        : 0.72;
+      // Top hemisphere dome
+      ctx.beginPath();
+      ctx.arc(0, 0, r, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fillStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.16)' : 'rgba(120, 113, 108, 0.14)';
+      ctx.fill();
 
-      ctx.strokeStyle = useHighlight
-        ? `rgba(220, 38, 38, ${strokeAlpha})`
-        : `rgba(82, 82, 91, ${strokeAlpha})`;
-      ctx.fillStyle = useHighlight
-        ? `rgba(254, 226, 226, ${fillAlpha})`
-        : `rgba(244, 244, 245, ${fillAlpha})`;
-      ctx.lineWidth = 1.6;
-      ctx.lineJoin = 'round';
+      // Bottom hemisphere matte white
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI, false);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fill();
+
+      // Outer capsule border
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.strokeStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.22)' : 'rgba(113, 113, 122, 0.18)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Subtle equator seam
+      ctx.beginPath();
+      ctx.moveTo(-r + 1, 0);
+      ctx.lineTo(r - 1, 0);
+      ctx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Small center clasp dot
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(2.4, r * 0.14), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(24, 24, 27, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Tiny soft white specular arc on upper-left dome
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.68, Math.PI * 1.15, Math.PI * 1.42, false);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 2;
       ctx.lineCap = 'round';
+      ctx.stroke();
 
-      const s = item.size;
+      ctx.restore();
+    };
 
-      if (item.shape === 'cube') {
-        const h = s * 0.56;
-        ctx.beginPath();
-        ctx.moveTo(0, -s);
-        ctx.lineTo(s * 0.86, -h * 0.5);
-        ctx.lineTo(s * 0.86, h * 0.85);
-        ctx.lineTo(0, s * 0.9);
-        ctx.lineTo(-s * 0.86, h * 0.85);
-        ctx.lineTo(-s * 0.86, -h * 0.5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+    const drawBlindBox = (item, drawX, drawY) => {
+      const s = item.size * 1.7; // full square side ~30-44px for clean silhouette
+      const half = s / 2;
+      const radius = 6;
 
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, s * 0.9);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(s * 0.86, -h * 0.5);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(-s * 0.86, -h * 0.5);
-        ctx.stroke();
-      } else if (item.shape === 'card') {
-        const cw = s * 1.15;
-        const ch = s * 1.6;
-        ctx.beginPath();
-        ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 4);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.roundRect(-cw / 2 + 4, -ch / 2 + 4, cw - 8, ch * 0.5, 2);
-        ctx.stroke();
-      } else if (item.shape === 'die') {
-        const d = s * 1.25;
-        ctx.beginPath();
-        ctx.roundRect(-d / 2, -d / 2, d, d, 5);
-        ctx.fill();
-        ctx.stroke();
+      ctx.save();
+      ctx.translate(drawX, drawY);
+      ctx.rotate(item.rot);
 
-        // Crisp board-game die pips
-        const pipR = Math.max(1.8, s * 0.11);
-        const off = d * 0.24;
-        const pips = [
-          [-off, -off],
-          [off, -off],
-          [0, 0],
-          [-off, off],
-          [off, off],
-        ];
-        ctx.fillStyle = useHighlight
-          ? `rgba(220, 38, 38, ${Math.min(0.75, strokeAlpha + 0.15)})`
-          : `rgba(82, 82, 91, ${Math.min(0.6, strokeAlpha + 0.15)})`;
-        for (const [px, py] of pips) {
-          ctx.beginPath();
-          ctx.arc(px, py, pipR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else if (item.shape === 'crosshair') {
-        ctx.beginPath();
-        ctx.arc(0, 0, s * 0.62, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(-s * 0.96, 0);
-        ctx.lineTo(-s * 0.34, 0);
-        ctx.moveTo(s * 0.34, 0);
-        ctx.lineTo(s * 0.96, 0);
-        ctx.moveTo(0, -s * 0.96);
-        ctx.lineTo(0, -s * 0.34);
-        ctx.moveTo(0, s * 0.34);
-        ctx.lineTo(0, s * 0.96);
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        for (let k = 0; k < 6; k += 1) {
-          const ang = (Math.PI / 3) * k;
-          const vx = Math.cos(ang) * s * 0.84;
-          const vy = Math.sin(ang) * s * 0.84;
-          if (k === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
+      // Soft warm matte body
+      ctx.beginPath();
+      ctx.roundRect(-half, -half, s, s, radius);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.fill();
+      ctx.strokeStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.18)' : 'rgba(113, 113, 122, 0.15)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Thin ribbon stripe along top
+      const bandH = Math.max(5, s * 0.2);
+      ctx.beginPath();
+      ctx.roundRect(-half + 2, -half + 2, s - 4, bandH, [4, 4, 1, 1]);
+      ctx.fillStyle = item.isCrimson ? 'rgba(220, 38, 38, 0.16)' : 'rgba(120, 113, 108, 0.12)';
+      ctx.fill();
+
+      // Center mystery dot / badge accent
+      ctx.beginPath();
+      ctx.arc(0, half * 0.22, Math.max(2.6, s * 0.11), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.18)';
+      ctx.fill();
 
       ctx.restore();
     };
 
     let rafId = 0;
+    let tick = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
+      tick += 1;
 
       pointer.px += (pointer.tx - pointer.px) * 0.06;
       pointer.py += (pointer.ty - pointer.py) * 0.06;
 
-      // Update & render click ripple waves
+      // Gentle non-dashed translucent fill-fade click ripples
       for (let r = ripples.length - 1; r >= 0; r -= 1) {
         const rip = ripples[r];
-        rip.radius += 5.2;
+        rip.radius += 3.8;
         rip.alpha *= 0.94;
-        if (rip.alpha <= 0.02 || rip.radius > 190) {
+        if (rip.alpha <= 0.005 || rip.radius > 160) {
           ripples.splice(r, 1);
           continue;
         }
         ctx.save();
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(220, 38, 38, ${rip.alpha})`;
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([6, 4]);
-        ctx.stroke();
+        ctx.fillStyle = `rgba(220, 38, 38, ${rip.alpha})`;
+        ctx.fill();
         ctx.restore();
       }
 
-      const pad = 54;
-      const influenceRadius = 165;
+      const pad = 48;
+      const influenceRadius = 130;
 
       for (const item of items) {
-        let proximity = 0;
-
         if (!prefersReduced) {
-          item.x += item.vx;
           item.y += item.vy;
-          item.vrot += (item.baseVrot - item.vrot) * 0.04;
+          item.x += Math.sin(tick * item.swayFreq + item.phase) * item.swayAmp;
           item.rot += item.vrot;
 
           if (item.x < -pad) item.x = width + pad;
@@ -276,46 +233,34 @@ export function AmbientHobbyBackdrop() {
           if (item.y < -pad) item.y = height + pad;
           if (item.y > height + pad) item.y = -pad;
 
-          // Magnetic repulsion around pointer
+          // Soft repulsion nudge within 130px (no connecting lines)
           if (pointer.active) {
             const dx = item.x - pointer.x;
             const dy = item.y - pointer.y;
             const dist = Math.hypot(dx, dy);
             if (dist > 0.5 && dist < influenceRadius) {
-              proximity = 1 - dist / influenceRadius;
-              const push = proximity * 26;
-              item.ox += ((dx / dist) * push - item.ox) * 0.14;
-              item.oy += ((dy / dist) * push - item.oy) * 0.14;
+              const proximity = 1 - dist / influenceRadius;
+              const push = proximity * 16;
+              item.ox += ((dx / dist) * push - item.ox) * 0.12;
+              item.oy += ((dy / dist) * push - item.oy) * 0.12;
             } else {
-              item.ox *= 0.9;
-              item.oy *= 0.9;
+              item.ox *= 0.92;
+              item.oy *= 0.92;
             }
           } else {
-            item.ox *= 0.9;
-            item.oy *= 0.9;
+            item.ox *= 0.92;
+            item.oy *= 0.92;
           }
-
-          const targetScale = 1 + proximity * 0.14;
-          item.scale += (targetScale - item.scale) * 0.16;
         }
 
         const drawX = item.x + item.ox + pointer.px * item.depth;
         const drawY = item.y + item.oy + pointer.py * item.depth;
 
-        // Subtle CAD blueprint line connecting nearby shapes to cursor
-        if (!prefersReduced && pointer.active && proximity > 0.08) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(drawX, drawY);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(220, 38, 38, ${proximity * 0.2})`;
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 4]);
-          ctx.stroke();
-          ctx.restore();
+        if (item.kind === 'capsule') {
+          drawCapsule(item, drawX, drawY);
+        } else {
+          drawBlindBox(item, drawX, drawY);
         }
-
-        drawShape(item, drawX, drawY, proximity);
       }
 
       if (!prefersReduced) {
@@ -336,7 +281,6 @@ export function AmbientHobbyBackdrop() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="hobby-cutting-mat absolute inset-0" />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

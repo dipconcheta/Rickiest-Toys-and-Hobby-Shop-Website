@@ -6,7 +6,7 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Design DNA Color Tokens (60-30-10 Light Retail Scale) */
-    --color-canvas: #FAFAFA;
+    --color-canvas: #F7F6F4;
     --color-surface: #FFFFFF;
     --color-surface-subtle: #F4F4F5;
     --color-border: #E4E4E7;
@@ -233,15 +233,7 @@
   animation: beacon-ring 1.8s ease-out infinite;
 }
 
-/* 4. Hobby Cutting-Mat Background Grid & Custom Hero Showcase Animations */
-.hobby-cutting-mat {
-  background-image:
-    linear-gradient(to right, rgba(220, 38, 38, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 38, 38, 0.11) 1px, transparent 1px),
-    linear-gradient(to right, rgba(212, 212, 216, 0.65) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 212, 216, 0.65) 1px, transparent 1px);
-  background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
-}
+/* 4. Custom Hero Showcase Animations */
 
 @keyframes hero-float {
   0%, 100% {

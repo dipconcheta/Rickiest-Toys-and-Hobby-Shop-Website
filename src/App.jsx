@@ -33,7 +33,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#FAFAFA] text-zinc-950">
+    <div className="relative flex min-h-screen flex-col bg-[#F7F6F4] text-zinc-950">
       <AmbientHobbyBackdrop />
 
       <Header tabs={TABS} activeTab={activeTab} onTabChange={handleTabChange} />

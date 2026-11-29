@@ -92,8 +92,8 @@ export function IntroSection({ onNavigate }) {
         </div>
       </section>
 
-      {/* Koleksi Unggulan Section Band (Opsi C Visual Rhythm Framing) */}
-      <section className="space-y-4 rounded-2xl border border-zinc-200/90 bg-zinc-100/75 p-5 backdrop-blur-[2px] sm:p-7">
+      {/* Koleksi Unggulan */}
+      <section className="space-y-4">
         <div>
           <h2 className="text-lg font-bold text-zinc-950 sm:text-xl">Koleksi Unggulan</h2>
           <p className="text-sm text-zinc-600">
@@ -103,10 +103,12 @@ export function IntroSection({ onNavigate }) {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {HOBBY_PILLARS.map((pillar, idx) => (
-            <div
+            <button
               key={pillar.id}
+              type="button"
+              onClick={() => onNavigate('catalog', pillar.slug)}
               style={{ '--stagger-delay': `${idx * 65}ms` }}
-              className="animate-cascade-in group flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300"
+              className="animate-cascade-in group flex w-full min-w-0 cursor-pointer flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
             >
               <div className="space-y-2">
                 <span className="inline-block font-mono text-xs font-semibold text-red-600">
@@ -115,15 +117,11 @@ export function IntroSection({ onNavigate }) {
                 <h3 className="text-base font-bold text-zinc-950">{pillar.title}</h3>
                 <p className="text-sm leading-relaxed text-zinc-600">{pillar.description}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('catalog', pillar.slug)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 self-start text-xs font-semibold text-zinc-800 transition-colors duration-150 group-hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
-              >
+              <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-zinc-800 transition-colors duration-150 group-hover:text-red-600">
                 <span>Lihat Katalog</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform delay-50 duration-200 group-hover:translate-x-1.5" />
-              </button>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       </section>
